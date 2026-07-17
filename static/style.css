@@ -1,0 +1,127 @@
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --border: #dde3ea;
+  --text: #1c2430;
+  --text-muted: #647085;
+  --accent: #1f6f66;
+  --accent-soft: #e3f0ee;
+  --ok-bg: #e4f5e9; --ok-text: #1e6b3a;
+  --wait-bg: #fdecdd; --wait-text: #9a4a11;
+  --pending-bg: #eef1f5; --pending-text: #56606f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; color: var(--text); font-size: 1.05rem; }
+.topbar nav { display: flex; gap: 18px; font-size: .92rem; }
+
+main { max-width: 920px; margin: 0 auto; padding: 28px 24px 80px; }
+
+h1 { font-size: 1.4rem; margin: 0 0 18px; }
+h2 { font-size: 1.1rem; margin: 28px 0 10px; }
+
+.flash {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: .9rem;
+}
+
+.actions { margin: 14px 0; }
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: .88rem;
+  border: none;
+  cursor: pointer;
+}
+.btn:hover { opacity: .9; text-decoration: none; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: .92rem;
+}
+th, td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+th { background: var(--pending-bg); font-size: .8rem; color: var(--text-muted); }
+tr:last-child td { border-bottom: none; }
+
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill.ok { background: var(--ok-bg); color: var(--ok-text); }
+.pill.wait { background: var(--wait-bg); color: var(--wait-text); }
+.pill.pending { background: var(--pending-bg); color: var(--pending-text); }
+
+form.stacked { display: flex; flex-direction: column; gap: 14px; max-width: 420px; }
+form.stacked label { font-size: .85rem; color: var(--text-muted); display: block; margin-bottom: 4px; }
+form.stacked input, form.stacked select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: .95rem;
+  font-family: inherit;
+}
+
+.note {
+  background: var(--pending-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: .85rem;
+  color: var(--text-muted);
+  margin: 14px 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.card h3 { margin: 0 0 6px; font-size: 1rem; }
+.card .meta { color: var(--text-muted); font-size: .85rem; }

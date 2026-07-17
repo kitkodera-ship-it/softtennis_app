@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}曜日チーフ - ソフトテニスサークル練習管理{% endblock %}
+{% block content %}
+<h1>曜日チーフ</h1>
+<p class="note">正チーフ(head_chief)と副チーフ(assistant_chief)は役割の異なる別々の担当のため、
+2つの列(外部キー)として管理しています(並置属性ではありません)。</p>
+<div class="actions"><a class="btn" href="{{ url_for('day_chiefs_new') }}">曜日チーフを登録</a></div>
+<table>
+  <tr><th>曜日</th><th>正チーフ</th><th>副チーフ</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r['day_of_week'] }}</td>
+    <td>{{ r['head_chief_name'] }}({{ r['head_chief_id'] }})</td>
+    <td>{{ r['assistant_chief_name'] }}({{ r['assistant_chief_id'] }})</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

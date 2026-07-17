@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}参加実績 - ソフトテニスサークル練習管理{% endblock %}
+{% block content %}
+<h1>曜日別 参加実績</h1>
+<p class="note">「誰が何曜日の練習にどれほど参加したか」を集計しています(参加・遅刻を1回とカウント)。</p>
+<table>
+  <tr><th>氏名</th><th>曜日別内訳</th><th>総参加回数</th></tr>
+  {% for member_id, s in summary.items() %}
+  <tr>
+    <td>{{ s['name'] }}({{ member_id }})</td>
+    <td>
+      {% for day, count in s['by_day'].items() %}
+        {{ day }}曜:{{ count }}回{% if not loop.last %} / {% endif %}
+      {% else %}
+        -
+      {% endfor %}
+    </td>
+    <td>{{ s['total'] }}回</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

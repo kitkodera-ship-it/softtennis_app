@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}練習日程登録{% endblock %}
+{% block content %}
+<h1>練習日程登録</h1>
+<form class="stacked" method="post">
+  <div>
+    <label>練習ID</label>
+    <input name="practice_id" required>
+  </div>
+  <div>
+    <label>練習日</label>
+    <input name="practice_date" type="date" required>
+  </div>
+  <div>
+    <label>開始時刻</label>
+    <input name="start_time" type="time" required>
+  </div>
+  <div>
+    <label>終了時刻</label>
+    <input name="end_time" type="time" required>
+  </div>
+  <div>
+    <label>コート</label>
+    <select name="court_id" required>
+      {% for c in courts %}
+      <option value="{{ c['court_id'] }}">{{ c['court_name'] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn" type="submit">登録する</button>
+</form>
+{% endblock %}

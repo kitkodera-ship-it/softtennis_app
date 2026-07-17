@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}コート - ソフトテニスサークル練習管理{% endblock %}
+{% block content %}
+<h1>コート</h1>
+<div class="actions"><a class="btn" href="{{ url_for('courts_new') }}">コートを登録</a></div>
+<table>
+  <tr><th>コートID</th><th>コート名</th><th>サーフェス</th><th>キャンセル期限(日前)</th></tr>
+  {% for c in courts %}
+  <tr>
+    <td>{{ c['court_id'] }}</td>
+    <td>{{ c['court_name'] }}</td>
+    <td>{{ c['surface'] }}</td>
+    <td>{{ c['cancel_days'] }}日前</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

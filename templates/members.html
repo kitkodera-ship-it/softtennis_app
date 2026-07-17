@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}メンバー - ソフトテニスサークル練習管理{% endblock %}
+{% block content %}
+<h1>メンバー</h1>
+<div class="actions"><a class="btn" href="{{ url_for('members_new') }}">メンバーを登録</a></div>
+<table>
+  <tr><th>学籍番号</th><th>氏名</th><th>入学年度</th><th>役職</th></tr>
+  {% for m in members %}
+  <tr>
+    <td>{{ m['member_id'] }}</td>
+    <td>{{ m['name'] }}</td>
+    <td>{{ m['join_year'] }}</td>
+    <td>{{ m['role'] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

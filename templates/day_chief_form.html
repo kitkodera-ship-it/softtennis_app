@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}曜日チーフ登録{% endblock %}
+{% block content %}
+<h1>曜日チーフ登録</h1>
+<form class="stacked" method="post">
+  <div>
+    <label>曜日</label>
+    <input name="day_of_week" required placeholder="例: 月曜日">
+  </div>
+  <div>
+    <label>正チーフ</label>
+    <select name="head_chief_id" required>
+      {% for m in members %}
+      <option value="{{ m['member_id'] }}">{{ m['name'] }}({{ m['member_id'] }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label>副チーフ</label>
+    <select name="assistant_chief_id" required>
+      {% for m in members %}
+      <option value="{{ m['member_id'] }}">{{ m['name'] }}({{ m['member_id'] }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn" type="submit">登録する</button>
+</form>
+{% endblock %}

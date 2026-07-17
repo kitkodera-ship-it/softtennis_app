@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}練習日程 - ソフトテニスサークル練習管理{% endblock %}
+{% block content %}
+<h1>練習日程</h1>
+
+<div class="actions"><a class="btn" href="{{ url_for('practices_new') }}">練習日程を登録</a></div>
+
+<table>
+  <tr>
+    <th>練習ID</th><th>日付</th><th>コート</th><th>キャンセル期限</th><th>参加人数</th><th>状態</th>
+  </tr>
+  {% for p in practices %}
+  <tr>
+    <td><a href="{{ url_for('practice_detail', practice_id=p['practice_id']) }}">{{ p['practice_id'] }}</a></td>
+    <td>{{ p['practice_date'] }}</td>
+    <td>{{ p['court_name'] }}</td>
+    <td>{{ p['cancel_deadline'] }}</td>
+    <td>{{ p['live_participant_count'] }}名</td>
+    <td>
+      {% if p['fixed_status'] == '開催確定' %}
+        <span class="pill ok">開催確定</span>
+      {% elif p['fixed_status'] == 'キャンセル待ち' %}
+        <span class="pill wait">キャンセル待ち</span>
+      {% else %}
+        <span class="pill pending">募集中</span>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

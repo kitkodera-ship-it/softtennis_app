@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ practice['practice_id'] }} - 練習詳細{% endblock %}
+{% block content %}
+<h1>練習 {{ practice['practice_id'] }}</h1>
+
+<div class="card">
+  <h3>{{ practice['practice_date'] }} @ {{ practice['court_name'] }}</h3>
+  <p class="meta">
+    キャンセル期限: {{ practice['cancel_deadline'] }} ／ 現在の参加人数: {{ practice['live_participant_count'] }}名
+  </p>
+  <p>
+    状態:
+    {% if practice['fixed_status'] == '開催確定' %}
+      <span class="pill ok">開催確定</span>({{ practice['status_fixed_on'] }}に確定)
+    {% elif practice['fixed_status'] == 'キャンセル待ち' %}
+      <span class="pill wait">キャンセル待ち</span>({{ practice['status_fixed_on'] }}に確定)
+    {% else %}
+      <span class="pill pending">募集中</span>(キャンセル期限までは確定しません)
+    {% endif %}
+  </p>
+</div>
+
+<h2>出欠登録</h2>
+<form method="post" action="{{ url_for('update_attendance', practice_id=practice['practice_id']) }}">
+  <table>
+    <tr><th>学籍番号</th><th>氏名</th><th>出欠</th></tr>
+    {% for a in attendance %}
+    <tr>
+      <td>{{ a['member_id'] }}</td>
+      <td>{{ a['name'] }}</td>
+      <td>
+        <select name="{{ a['member_id'] }}">
+          <option value="" {% if not a['status'] %}selected{% endif %}>(未登録)</option>
+          {% for s in status_choices %}
+          <option value="{{ s }}" {% if a['status'] == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <div class="actions"><button class="btn" type="submit">出欠を保存</button></div>
+</form>
+{% endblock %}

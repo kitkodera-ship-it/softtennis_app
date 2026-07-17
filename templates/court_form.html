@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}コート登録{% endblock %}
+{% block content %}
+<h1>コート登録</h1>
+<form class="stacked" method="post">
+  <div>
+    <label>コートID</label>
+    <input name="court_id" required>
+  </div>
+  <div>
+    <label>コート名</label>
+    <input name="court_name" required>
+  </div>
+  <div>
+    <label>サーフェス</label>
+    <input name="surface" required placeholder="例: オムニ / クレー">
+  </div>
+  <div>
+    <label>キャンセル期限(練習日の何日前か)</label>
+    <input name="cancel_days" type="number" required value="3">
+  </div>
+  <button class="btn" type="submit">登録する</button>
+</form>
+{% endblock %}

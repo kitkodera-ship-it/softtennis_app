@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}メンバー登録{% endblock %}
+{% block content %}
+<h1>メンバー登録</h1>
+<form class="stacked" method="post">
+  <div>
+    <label>学籍番号</label>
+    <input name="member_id" required>
+  </div>
+  <div>
+    <label>氏名</label>
+    <input name="name" required>
+  </div>
+  <div>
+    <label>入学年度</label>
+    <input name="join_year" type="number" required>
+  </div>
+  <div>
+    <label>役職</label>
+    <input name="role" required placeholder="例: メンバー / 代表 / 副代表">
+  </div>
+  <button class="btn" type="submit">登録する</button>
+</form>
+{% endblock %}
